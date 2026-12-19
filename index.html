@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#currently-reading">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="index.html">Front Page</a>
                 <a href="library.html">Library</a>
@@ -34,7 +35,7 @@
         <div class="masthead">
             <div class="masthead-vol">
                 <span>Vol. I &nbsp;&middot;&nbsp; No. 1</span>
-                <span>Friday, 30 October 2026, <i>Hong Kong</i></span>
+                <span class="js-dateline">Friday, 30 October 2026, <i>Hong Kong</i></span>
             </div>
             <div class="masthead-name">The Arjun Dispatch</div>
             <div class="masthead-strapline">A personal record of books read, annotated, and lived with</div>
@@ -167,6 +168,21 @@
         </div>
     </section>
 
+    <!-- Elsewhere in this issue: essays, galleries, marginalia -->
+    <section class="elsewhere" aria-labelledby="elsewhere-head">
+        <div class="elsewhere-inner">
+            <h2 class="elsewhere-head" id="elsewhere-head">Elsewhere in this Issue</h2>
+            <ul class="elsewhere-list">
+                <li><a href="essays/ai-analysis.html"><span class="elsewhere-kicker">Essay · Philosophy</span><span class="elsewhere-title">AI Analysis</span><span class="elsewhere-meta">31 August 2026</span></a></li>
+                <li><a href="essays/the-kids-from-hku-academy-for-talented.html"><span class="elsewhere-kicker">Essay · Philosophy</span><span class="elsewhere-title">The Kids from HKU Academy for Talented</span><span class="elsewhere-meta">31 August 2026</span></a></li>
+                <li><a href="essays/thoughts-in-thailand.html"><span class="elsewhere-kicker">Essay · Philosophy</span><span class="elsewhere-title">Thoughts in Thailand</span><span class="elsewhere-meta">10 June 2026</span></a></li>
+                <li><a href="galleries/blooming-the-art-of-gardens-in-east-and-west.html"><span class="elsewhere-kicker">In the Galleries</span><span class="elsewhere-title">Blooming: The Art of Gardens in East and West</span><span class="elsewhere-meta">21 June 2026</span></a></li>
+                <li><a href="galleries/wong-tai-sin-temple-and-chi-lin-nunnery-21-june-2026.html"><span class="elsewhere-kicker">In the Galleries</span><span class="elsewhere-title">Wong Tai Sin Temple and Chi Lin Nunnery</span><span class="elsewhere-meta">21 June 2026</span></a></li>
+                <li><a href="marginalia/index.html"><span class="elsewhere-kicker">Marginalia</span><span class="elsewhere-title">Notes from the margins</span><span class="elsewhere-meta">6 entries</span></a></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- About this publication -->
     <aside class="about-publication">
         <div class="about-inner">
@@ -204,8 +220,9 @@
     </footer>
 
     <script src="nav.js"></script>
+    <script src="dateline.js"></script>
     <script src="app.js"></script>
     <script src="html2canvas.min.js"></script>
-    <script src="page-transition.js?v=13"></script>
+    <script src="page-transition.js?v=14"></script>
 </body>
 </html>

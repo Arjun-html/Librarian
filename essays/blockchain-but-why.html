@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <script src="../flip-init.js"></script>
-    <title>BlockChain, but Why? — The Arjun Dispatch</title>
+    <title>Blockchain, but Why? — The Arjun Dispatch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -35,14 +36,14 @@
     </section>
 
     <!-- Essay -->
-    <main class="essay-page">
+    <main class="essay-page" id="main" tabindex="-1">
         <a class="back-to-library" href="index.html">&larr; Back to Essays</a>
         <article class="essay-detail">
             <div class="essay-detail-labels">
                 <span class="essay-category essay-category-finance">Finance</span>
                 <span class="essay-date">11 April 2026</span>
             </div>
-            <h1 class="essay-detail-title">BlockChain, but Why?</h1>
+            <h1 class="essay-detail-title">Blockchain, but Why?</h1>
             <p class="essay-detail-deck">Why would it make sense to be on the blockchain?</p>
             <div class="essay-detail-body">
                 <p>I have recently been obsessed with figuring out blockchain and cryptocurrencies.  </p>
@@ -52,6 +53,7 @@
 <p>This was obviously a very simplified view of the blockchain tech, but the way I'll introduce to someone without technical knowledge.</p>
 <p>Blockchain has moved from a fringe technology into institutional grade adoption by major banks and asset managers. A trend that has gained momentum recently is the tokenization of real world assets, which means even real estate can have a digital tokenized equivalent having fractional ownership and 24/7 liquidity. You can carry a piece of a house in your hand, in a sense. There is rapid progress being made while the regulatory watchdogs are also still forming their opinions on the same, thus it can be confidently said this is an exciting space to watch out for.</p>
             </div>
+            <nav class="prev-next" aria-label="More essays"><a class="pn-prev" href="bcis-and-mental-agility.html"><span class="pn-label">&larr; Previous essay</span><span class="pn-title">BCIs and Mental Agility</span></a><a class="pn-next" href="on-my-way-to-a-life-worth-living.html"><span class="pn-label">Next essay &rarr;</span><span class="pn-title">On My Way to a Life Worth Living</span></a></nav>
         </article>
     </main>
 
@@ -61,7 +63,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

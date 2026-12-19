@@ -9,13 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -32,7 +33,7 @@
         </div>
     </section>
 
-    <main class="gallery-visit-page">
+    <main class="gallery-visit-page" id="main" tabindex="-1">
         <a class="back-to-library" href="index.html">&larr; Back to In the Galleries</a>
 %%VISIT_CONTENT%%
     </main>
@@ -42,7 +43,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

@@ -5,9 +5,9 @@ category: philosophy
 deck: "A few thoughts from my travels"
 ---
 
-_some excerpts from my journal during a trip to Thailand, a 'work trip' as a student ambasssador for my university_
+_some excerpts from my journal during a trip to Thailand, a 'work trip' as a student ambassador for my university_
 
-1. Visiting the school reminded me of the feeling I used to have back in highschool - the strong urge to do something - the urge to 'hustle'. This school, the 'British International School', seemed to be filled with kids just like me, moved around cities (countries in their case) their whole life, kids who don't look like their peers, and filled with that urge to do something. All the kids I talked to seemed to have great grades, good at sports but still wanted to grow up faster.  
+1. Visiting the school reminded me of the feeling I used to have back in high school - the strong urge to do something - the urge to 'hustle'. This school, the 'British International School', seemed to be filled with kids just like me, moved around cities (countries in their case) their whole life, kids who don't look like their peers, and filled with that urge to do something. All the kids I talked to seemed to have great grades, good at sports but still wanted to grow up faster.  
 This kid and his friend are building websites on Lovable and pitching them to local restaurants. His classmates have already been doing this, having already sold websites for ฿30,000 - all in grade nine!
 
 2. Early in our meeting, the kids seemed as if they didn't wanna talk, that they're nonchalant and cool. But the moment they feel that I'm 'chill' - that I have hobbies like them, that I have the qualities they wanna have in the future, that I 'larp' like them - all of a sudden they open up completely - pouring out everything about themselves and asking questions such as how to hustle, how much programming is actually needed, how to use claude code and how much do I party in Hong Kong.

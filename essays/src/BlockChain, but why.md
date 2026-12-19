@@ -1,5 +1,5 @@
 ---
-title: "BlockChain, but Why?"
+title: "Blockchain, but Why?"
 date: 2026-04-11
 category: finance
 deck: "Why would it make sense to be on the blockchain?"

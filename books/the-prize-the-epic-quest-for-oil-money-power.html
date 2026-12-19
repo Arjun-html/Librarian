@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -35,7 +36,7 @@
     </section>
 
     <!-- Book entry -->
-    <main class="book-page">
+    <main class="book-page" id="main" tabindex="-1">
         <a class="back-to-library" href="../library.html">&larr; Back to Library</a>
         <article class="book-detail">
             <div class="detail-labels">
@@ -45,7 +46,7 @@
             <h1 class="detail-title">The Prize: The Epic Quest for Oil, Money &amp; Power</h1>
             <div class="detail-author">By Daniel Yergin</div>
             <div class="detail-body">
-                <div class="detail-cover"><img src="../book_covers_additional/The_Prize_-_The_Epic_Quest_for_Oil,_Money,_and_Power.jpg" alt="The Prize: The Epic Quest for Oil, Money &amp; Power" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+                <div class="detail-cover"><img src="../book_covers_additional/The_Prize_-_The_Epic_Quest_for_Oil,_Money,_and_Power.jpg" alt="Cover of The Prize: The Epic Quest for Oil, Money &amp; Power" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="detail-notes">
                     <span class="detail-notes-label">My Notes</span>
                     <div class="detail-notes-text"><p><em>The Prize</em> offered a fascinating perspective on the global oil industry and how both sides of the equation—the resource-exporting countries and the resource-importing nations—rarely see eye-to-eye.</p>
@@ -63,6 +64,7 @@
 <p>This dynamic perfectly outlines why economists stress the absolute necessity of a <strong>diversified economy</strong> and the dreaded <strong>Dutch Disease</strong>. Relying on a single resource creates an fragile foundation. For policymakers and analysts, understanding this fragility isn't simply a historical lesson but a critical, fundamental variable that must be factored into every single economic and foreign policy equation.</p></div>
                 </div>
             </div>
+            <nav class="prev-next" aria-label="More books"><a class="pn-prev" href="the-only-crypto-story-youll-ever-need.html"><span class="pn-label">&larr; Previous book</span><span class="pn-title">The Only Crypto Story You'll Ever Need</span></a><a class="pn-next" href="the-shipping-man.html"><span class="pn-label">Next book &rarr;</span><span class="pn-title">The Shipping Man</span></a></nav>
         </article>
     </main>
 
@@ -72,7 +74,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

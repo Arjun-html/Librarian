@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -32,7 +33,7 @@
         <div class="masthead">
             <div class="masthead-vol">
                 <span>Vol. I &nbsp;&middot;&nbsp; The Commonplace Book</span>
-                <span>Friday, 30 October 2026, <i>Hong Kong</i></span>
+                <span class="js-dateline">Saturday, 19 December 2026, <i>Hong Kong</i></span>
             </div>
             <div class="masthead-name">The Arjun Dispatch</div>
             <div class="masthead-strapline">Essays &mdash; Columns, Reflections &amp; Dispatches</div>
@@ -42,7 +43,7 @@
     </section>
 
     <!-- Essays listing (Option B: featured hero + chronological grid) -->
-    <main class="essays-page">
+    <main class="essays-page" id="main" tabindex="-1">
         <a class="essay-featured" href="ai-analysis.html">
             <div class="essay-kicker">Philosophy</div>
             <h2 class="essay-featured-headline">AI Analysis</h2>
@@ -68,7 +69,7 @@
             </a>
             <a class="essay-tile" href="blockchain-but-why.html">
                 <span class="essay-category essay-category-finance">Finance</span>
-                <h3 class="essay-tile-title">BlockChain, but Why?</h3>
+                <h3 class="essay-tile-title">Blockchain, but Why?</h3>
                 <div class="essay-date">11 April 2026</div>
             </a>
             <a class="essay-tile" href="on-my-way-to-a-life-worth-living.html">
@@ -90,7 +91,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

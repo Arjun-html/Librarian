@@ -9,13 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -32,7 +33,7 @@
         </div>
     </section>
 
-    <main class="gallery-visit-page">
+    <main class="gallery-visit-page" id="main" tabindex="-1">
         <a class="back-to-library" href="index.html">&larr; Back to In the Galleries</a>
         <article class="visit-detail">
             <div class="visit-detail-date">1 January 2026</div>
@@ -40,28 +41,24 @@
             
             <div class="artwork-list">
             <article class="artwork">
-                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Mong Kok Neon Streetscape (my photo).jpeg" alt="Unidentified — Mong Kok Neon Streetscape, as seen"><figcaption>As I saw it</figcaption></figure></div>
-                <h3 class="artwork-name">Unidentified — Mong Kok Neon Streetscape</h3>
-                <div class="artwork-meta"><em>Unidentified</em> &middot; Contemporary (likely 2010s)</div>
-                <div class="artwork-notes"><p>Visit: [[Art Basel Hong Kong 2026]]</p></div>
+                <h3 class="artwork-name">Mong Kok Neon Streetscape</h3>
+                <div class="artwork-meta">Artist unknown &middot; Contemporary (likely 2010s)</div>
+                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Mong Kok Neon Streetscape (my photo).jpeg" alt="Mong Kok Neon Streetscape, as seen" loading="lazy"><figcaption>As I saw it</figcaption></figure></div>
             </article>
             <article class="artwork">
-                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Indian Street with Clock Tower (my photo).jpeg" alt="Unidentified — Indian Street with Clock Tower, as seen"><figcaption>As I saw it</figcaption></figure></div>
-                <h3 class="artwork-name">Unidentified — Indian Street with Clock Tower</h3>
-                <div class="artwork-meta"><em>Unidentified</em> &middot; Contemporary</div>
-                <div class="artwork-notes"><p>Visit: [[Art Basel Hong Kong 2026]]</p></div>
+                <h3 class="artwork-name">Indian Street with Clock Tower</h3>
+                <div class="artwork-meta">Artist unknown &middot; Contemporary</div>
+                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Indian Street with Clock Tower (my photo).jpeg" alt="Indian Street with Clock Tower, as seen" loading="lazy"><figcaption>As I saw it</figcaption></figure></div>
             </article>
             <article class="artwork">
-                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Seascape with Suspended Cloud (my photo).jpeg" alt="Unidentified — Seascape with Suspended Cloud, as seen"><figcaption>As I saw it</figcaption></figure></div>
-                <h3 class="artwork-name">Unidentified — Seascape with Suspended Cloud</h3>
-                <div class="artwork-meta"><em>Unidentified</em> &middot; Contemporary</div>
-                <div class="artwork-notes"><p>Visit: [[Art Basel Hong Kong 2026]]</p></div>
+                <h3 class="artwork-name">Seascape with Suspended Cloud</h3>
+                <div class="artwork-meta">Artist unknown &middot; Contemporary</div>
+                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Seascape with Suspended Cloud (my photo).jpeg" alt="Seascape with Suspended Cloud, as seen" loading="lazy"><figcaption>As I saw it</figcaption></figure></div>
             </article>
             <article class="artwork">
-                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Elevator (my photo).jpeg" alt="Unidentified — Elevator, as seen"><figcaption>As I saw it</figcaption></figure></div>
-                <h3 class="artwork-name">Unidentified — Elevator</h3>
-                <div class="artwork-meta"><em>Unidentified</em> &middot; Contemporary</div>
-                <div class="artwork-notes"><p>Visit: [[Art Basel Hong Kong 2026]]</p></div>
+                <h3 class="artwork-name">Elevator</h3>
+                <div class="artwork-meta">Artist unknown &middot; Contemporary</div>
+                <div class="artwork-imgs"><figure class="artwork-fig artwork-mine"><img src="../gallery_images/ART - Elevator (my photo).jpeg" alt="Elevator, as seen" loading="lazy"><figcaption>As I saw it</figcaption></figure></div>
             </article>
             </div>
         </article>
@@ -72,7 +69,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

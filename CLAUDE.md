@@ -6,13 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Arjun's Archives** — a personal reading-library website for a university student (Electrical/Mechanical Engineering and Computer Science). It's a static site with no build step for *viewing* — but the HTML pages are **generated**, not hand-written (see below). Open `index.html` in a browser to view it.
 
-The authoritative design document is **`ClaudeAi_SPEC_v2.md`** (the v2 vision). `SPEC.md` is the v1 baseline, kept for history. When in doubt about intended behaviour, defer to the v2 spec.
+The current specification is **`docs/SPEC.md`** (v2.5). Older specs, plans and the Gemini audit live in `docs/archive/` for history only — don't treat them as current.
 
 ### The v2 vision (three sections)
 
 1. **Front page (`index.html`)** — a Financial-Times-style newspaper front page: masthead + strapline, editorial hero featuring currently-reading books, an "About this publication" column, and truncated previews of book entries that link to full per-book pages.
 2. **Library (`library.html`)** — every `read`/`reading` book, alphabetical, as cover + title + author + status chip. Each tile links to its own per-book page. `list` (Reading List) books are excluded from the website but stay in the DB.
-3. **Essays & Thoughts (`essays/`)** — personal essays. *Design TBD; out of scope until separately specced.*
+3. **Essays (`essays/`)** — built. Markdown sources in `essays/src/*.md` (YAML frontmatter: title, date, category, deck) → `essays/index.html` + one page per essay, newest first, with previous/next links.
+4. **In the Galleries (`galleries/`)** and **Marginalia (`marginalia/`)** — built; see below.
 
 ### Build status (what exists today vs. the v2 roadmap)
 
@@ -21,6 +22,15 @@ The authoritative design document is **`ClaudeAi_SPEC_v2.md`** (the v2 vision). 
 - The front page no longer has per-section book-card grids — the old `%%BOOKS_software%%` / `%%BOOKS_engineering%%` / `%%BOOKS_finance%%` / `%%BOOKS_philosophy%%` placeholders and `render_book_card` were removed when the hero + exhibit design landed. Do not assume they exist; the front page's only dynamic placeholders today are `%%NEWSPAPER_DYNAMIC%%` (hero), `%%SHELF_EXHIBIT%%` (report chart), `%%MASTHEAD_DATE%%`, and `%%FOOTER_DATE%%`.
 
 Do **not** assume roadmap items exist; verify in the code before referencing them.
+
+## December 2026 audit changes (read with the rest)
+
+- **Dateline:** `dateline.js` rewrites every `.js-dateline` span to today's Hong Kong date on load, so mastheads no longer freeze at the last `generate`. The baked-in date is only the no-JS fallback.
+- **Generator:** `_notes_to_html(text, link_dir)` converts Obsidian `[[wikilinks]]` (linked when the target page exists in `link_dir`, otherwise plain text); `_inline_md` renders `*em*` in short fields (artwork names, artists, periods); `_plain` strips markup for `alt=`. Gallery artwork titles render *before* the images; `Unidentified — ` name prefixes and `Visit: [[…]]` back-links are dropped; a trailing ` — <date>` is stripped from visit titles. Book and essay pages get prev/next strips (`_prev_next`). The front page has `%%ELSEWHERE%%` (`render_elsewhere`) previewing essays, galleries and marginalia.
+- **Library:** `library-filter.js` keeps `?q=&filter=` in the URL, is diacritic-insensitive, searches subject (`data-category` on each tile), shows a live count, per-button counts and a reset button.
+- **Accessibility:** skip link (`#main` / `#currently-reading`), one `:focus-visible` ring, `scroll-padding-top`, darker `--warm-gray`, covers `object-fit: contain`, custom `404.html` (absolute `/Librarian/` paths).
+- **CSS:** all audit fixes are the last block of `styles.css` ("AUDIT FIXES — December 2026").
+- `scripts/apply_audit_fixes_2026_12.py` holds the one-off DB fixes (Wong Tai Sin title, Art Basel date).
 
 ## Architecture: content vs. presentation (read this first)
 
@@ -47,7 +57,7 @@ Generated output (`index.html`, `library.md`, and — once built — `library.ht
 
 ### Cache-busting `styles.css` and `page-transition.js`
 
-Both are linked from every template with a manual `?v=N` query string (e.g. `styles.css?v=4`, `page-transition.js?v=8`) purely to bust the browser cache — browsers cache static assets by URL, so editing the file's *content* without changing its *URL* means a returning visitor keeps being served their old cached copy. **Whenever you edit `styles.css` or `page-transition.js`, bump the corresponding `?v=N` in all five `templates/*.html` files** (`index_base.html`, `library_base.html`, `book_base.html`, `essay_base.html`, `essays_index_base.html`) before regenerating. This has silently bitten past sessions more than once — the file was correct on disk but the version tag wasn't bumped, so the change never reached a browser that had already visited.
+Both are linked from every template with a manual `?v=N` query string (e.g. `styles.css?v=4`, `page-transition.js?v=8`) purely to bust the browser cache — browsers cache static assets by URL, so editing the file's *content* without changing its *URL* means a returning visitor keeps being served their old cached copy. **Whenever you edit `styles.css` or `page-transition.js`, bump the corresponding `?v=N` in all eight `templates/*.html` files** (`index_base.html`, `library_base.html`, `book_base.html`, `essay_base.html`, `essays_index_base.html`, `galleries_index_base.html`, `gallery_visit_base.html`, `marginalia_base.html`) and in `404.html` before regenerating. This has silently bitten past sessions more than once — the file was correct on disk but the version tag wasn't bumped, so the change never reached a browser that had already visited.
 
 **Golden rule:** never hand-edit `index.html`, `library.html`, `library.md`, or any file under `books/`.
 

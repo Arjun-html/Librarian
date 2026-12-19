@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -35,7 +36,7 @@
     </section>
 
     <!-- Essay -->
-    <main class="essay-page">
+    <main class="essay-page" id="main" tabindex="-1">
         <a class="back-to-library" href="index.html">&larr; Back to Essays</a>
         <article class="essay-detail">
             <div class="essay-detail-labels">
@@ -62,6 +63,7 @@
 <p>The next generations will be fine, people, health officials and governments would have figured out what is the optimal time to stay connected to the internet through these chips without completely melting your brain, maybe even put regulations into place on what content is allowed to be streamed into your direct consciousness and parents will actually enforce no ipad time for their toddlers.</p>
 <p>But the first generation to see it will be going out into a brave new world.</p>
             </div>
+            <nav class="prev-next" aria-label="More essays"><a class="pn-prev" href="thoughts-in-thailand.html"><span class="pn-label">&larr; Previous essay</span><span class="pn-title">Thoughts in Thailand</span></a><a class="pn-next" href="blockchain-but-why.html"><span class="pn-label">Next essay &rarr;</span><span class="pn-title">Blockchain, but Why?</span></a></nav>
         </article>
     </main>
 
@@ -71,7 +73,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

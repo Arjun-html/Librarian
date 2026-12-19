@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="index.html">Front Page</a>
                 <a href="library.html">Library</a>
@@ -32,7 +33,7 @@
         <div class="masthead">
             <div class="masthead-vol">
                 <span>Vol. I &nbsp;&middot;&nbsp; The Complete Shelf</span>
-                <span>Friday, 30 October 2026, <i>Hong Kong</i></span>
+                <span class="js-dateline">Friday, 30 October 2026, <i>Hong Kong</i></span>
             </div>
             <div class="masthead-name">The Arjun Dispatch</div>
             <div class="masthead-strapline">The Library &mdash; Every Volume Read and Under Review</div>
@@ -42,12 +43,13 @@
     </section>
 
     <!-- Library grid -->
-    <main class="library-page">
+    <main class="library-page" id="main" tabindex="-1">
         <!-- Search + filter bar -->
         <div class="lib-filter-bar">
+            <label class="lib-search-label" for="lib-search">Search the shelf</label>
             <input type="search" id="lib-search" class="lib-search-input"
-                   placeholder="Search by title or author&#8230;"
-                   autocomplete="off" spellcheck="false" aria-label="Search books">
+                   placeholder="Title, author or subject&#8230;"
+                   autocomplete="off" spellcheck="false" aria-describedby="lib-count">
             <div class="lib-filter-tabs" role="group" aria-label="Filter by section">
                 <button class="lib-filter-btn active" data-filter="all">All</button>
                 <button class="lib-filter-btn" data-filter="software">Software</button>
@@ -57,240 +59,241 @@
                 <button class="lib-filter-btn" data-filter="reading">Reading</button>
             </div>
         </div>
+        <p id="lib-count" class="lib-count" aria-live="polite"></p>
         <div id="library-grid" class="book-tiles-grid">
-            <a class="book-tile" href="books/a-brief-introduction-to-fluid-mechanics.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780471137719_v2.jpg" alt="A Brief Introduction to Fluid Mechanics" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/a-brief-introduction-to-fluid-mechanics.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780471137719_v2.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">A Brief Introduction to Fluid Mechanics</div>
                     <div class="tile-author">Donald F. Young, Bruce R. Munson &amp; Theodore H. Okiishi</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/a-practical-guide-to-quantitative-finance-interviews.html" data-section="finance" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/A Practical Guide to Quantitative Finance Interviews.jpg" alt="A Practical Guide to Quantitative Finance Interviews" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/a-practical-guide-to-quantitative-finance-interviews.html" data-section="finance" data-status="reading" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/A Practical Guide to Quantitative Finance Interviews.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">A Practical Guide to Quantitative Finance Interviews</div>
                     <div class="tile-author">Xinfeng Zhou</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/a-random-walk-down-wall-street.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780393325355.jpg" alt="A Random Walk Down Wall Street" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/a-random-walk-down-wall-street.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780393325355.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">A Random Walk Down Wall Street</div>
                     <div class="tile-author">Burton G. Malkiel</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/an-introduction-to-thermal-physics.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780201380279.jpg" alt="An Introduction to Thermal Physics" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/an-introduction-to-thermal-physics.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780201380279.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">An Introduction to Thermal Physics</div>
                     <div class="tile-author">Daniel V. Schroeder</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/calculus-early-transcendental-functions-multivariable.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780073309378.jpg" alt="Calculus: Early Transcendental Functions (Multivariable)" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/calculus-early-transcendental-functions-multivariable.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780073309378.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Calculus: Early Transcendental Functions (Multivariable)</div>
                     <div class="tile-author">Robert T. Smith &amp; Roland B. Minton</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/competitive-strategy.html" data-section="philosophy" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780684841489.jpg" alt="Competitive Strategy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/competitive-strategy.html" data-section="philosophy" data-status="reading" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780684841489.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Competitive Strategy</div>
                     <div class="tile-author">Michael E. Porter</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/cows-pigs-wars-and-witches.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780679724681.jpg" alt="Cows, Pigs, Wars, and Witches" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/cows-pigs-wars-and-witches.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780679724681.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Cows, Pigs, Wars, and Witches</div>
                     <div class="tile-author">Marvin Harris</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/designing-data-intensive-applications.html" data-section="software" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9781098119065.jpg" alt="Designing Data-Intensive Applications" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/designing-data-intensive-applications.html" data-section="software" data-status="reading" data-category="Software Related Books">
+                <div class="tile-cover"><img src="book_covers_additional/9781098119065.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Designing Data-Intensive Applications</div>
                     <div class="tile-author">Martin Kleppmann &amp; Chris Riccomini</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/digital-design-and-computer-architecture-2nd-edition.html" data-section="engineering" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780123944245.jpg" alt="Digital Design and Computer Architecture, 2nd Edition" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/digital-design-and-computer-architecture-2nd-edition.html" data-section="engineering" data-status="reading" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780123944245.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Digital Design and Computer Architecture, 2nd Edition</div>
                     <div class="tile-author">David Harris &amp; Sarah Harris</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/dune.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/978-0441172719.jpg" alt="Dune" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/dune.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/978-0441172719.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Dune</div>
                     <div class="tile-author">Frank Herbert</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/flash-boys.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780393351590.jpg" alt="Flash Boys" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/flash-boys.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780393351590.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Flash Boys</div>
                     <div class="tile-author">Michael Lewis</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/fooling-some-of-the-people-all-of-the-time.html" data-section="finance" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780470481547.jpg" alt="Fooling Some of the People All of the Time" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/fooling-some-of-the-people-all-of-the-time.html" data-section="finance" data-status="reading" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780470481547.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Fooling Some of the People All of the Time</div>
                     <div class="tile-author">David Einhorn</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/fundamentals-of-electric-circuits.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780078028229.jpg" alt="Fundamentals of Electric Circuits" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/fundamentals-of-electric-circuits.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780078028229.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Fundamentals of Electric Circuits</div>
                     <div class="tile-author">Charles K. Alexander &amp; Matthew N.O. Sadiku</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/hands-on-gpu-programming-with-python-and-cuda.html" data-section="software" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9781788993913.png" alt="Hands-On GPU Programming with Python and CUDA" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/hands-on-gpu-programming-with-python-and-cuda.html" data-section="software" data-status="reading" data-category="Software Related Books">
+                <div class="tile-cover"><img src="book_covers_additional/9781788993913.png" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Hands-On GPU Programming with Python and CUDA</div>
                     <div class="tile-author">Dr. Brian Tuomanen</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/how-to-become-a-straight-a-student.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780767922715.jpg" alt="How to Become a Straight-A Student" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/how-to-become-a-straight-a-student.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780767922715.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">How to Become a Straight-A Student</div>
                     <div class="tile-author">Cal Newport</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/i-robot.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780553382563.jpg" alt="I, Robot" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/i-robot.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780553382563.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">I, Robot</div>
                     <div class="tile-author">Isaac Asimov</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/inside-the-black-box-a-simple-guide-to-systematic-trading.html" data-section="finance" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/inside_the_black_box.jpg" alt="Inside the Black Box: A Simple Guide to Systematic Trading" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/inside-the-black-box-a-simple-guide-to-systematic-trading.html" data-section="finance" data-status="reading" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/inside_the_black_box.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Inside the Black Box: A Simple Guide to Systematic Trading</div>
                     <div class="tile-author">Rishi Narang</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/introduction-to-probability-statistics-and-random-processes.html" data-section="engineering" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780990637202.jpg" alt="Introduction to Probability, Statistics, and Random Processes" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/introduction-to-probability-statistics-and-random-processes.html" data-section="engineering" data-status="reading" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780990637202.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Introduction to Probability, Statistics, and Random Processes</div>
                     <div class="tile-author">Hossein Pishro-Nik</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/java-software-solutions.html" data-section="software" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780134462011.jpg" alt="Java Software Solutions" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/java-software-solutions.html" data-section="software" data-status="read" data-category="Software Related Books">
+                <div class="tile-cover"><img src="book_covers_additional/9780134462011.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Java Software Solutions</div>
                     <div class="tile-author">Lewis J. Loftus</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/margin-of-safety.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780887305108.jpg" alt="Margin of Safety" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/margin-of-safety.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780887305108.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Margin of Safety</div>
                     <div class="tile-author">Seth A. Klarman</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/maus-a-survivors-tale.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780394747231.jpg" alt="Maus: A Survivor's Tale" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/maus-a-survivors-tale.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780394747231.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Maus: A Survivor's Tale</div>
                     <div class="tile-author">Art Spiegelman</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/meditations.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780140449334.jpg" alt="Meditations" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/meditations.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780140449334.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Meditations</div>
                     <div class="tile-author">Marcus Aurelius</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/money-war-sex-karma.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/Money_War_Sex_Karma.jpg" alt="Money, War, Sex, Karma" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/money-war-sex-karma.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/Money_War_Sex_Karma.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Money, War, Sex, Karma</div>
                     <div class="tile-author">David Loy</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/options-volatility-and-pricing.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780071818773.jpg" alt="Options, Volatility and Pricing" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/options-volatility-and-pricing.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780071818773.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Options, Volatility and Pricing</div>
                     <div class="tile-author">Sheldon Natenberg</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/principles.html" data-section="finance" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9781501124020.jpg" alt="Principles" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/principles.html" data-section="finance" data-status="reading" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9781501124020.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Principles</div>
                     <div class="tile-author">Ray Dalio</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/programming-python-4th-edition.html" data-section="software" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780596158101.jpg" alt="Programming Python, 4th Edition" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/programming-python-4th-edition.html" data-section="software" data-status="reading" data-category="Software Related Books">
+                <div class="tile-cover"><img src="book_covers_additional/9780596158101.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Programming Python, 4th Edition</div>
                     <div class="tile-author">Mark Lutz</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/psycho-cybernetics.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9781800812918.jpg" alt="Psycho-Cybernetics" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/psycho-cybernetics.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9781800812918.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Psycho-Cybernetics</div>
                     <div class="tile-author">Maxwell Maltz</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/python-for-finance.html" data-section="software" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9781492024330.jpg" alt="Python for Finance" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/python-for-finance.html" data-section="software" data-status="read" data-category="Software Related Books">
+                <div class="tile-cover"><img src="book_covers_additional/9781492024330.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Python for Finance</div>
                     <div class="tile-author">Yves Hilpisch</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/quantum-computing-since-democritus.html" data-section="engineering" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780521199568.jpg" alt="Quantum Computing Since Democritus" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/quantum-computing-since-democritus.html" data-section="engineering" data-status="reading" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780521199568.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Quantum Computing Since Democritus</div>
                     <div class="tile-author">Scott Aaronson</div>
                     <span class="book-status status-reading">Reading</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/reducing-traffic-injury.html" data-section="engineering" data-status="read">
+            <a class="book-tile" href="books/reducing-traffic-injury.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
                 <div class="tile-cover no-image"><span>No cover available</span></div>
                 <div class="tile-meta">
                     <div class="tile-title">Reducing Traffic Injury</div>
@@ -298,152 +301,152 @@
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/reminiscences-of-a-stock-operator.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780471770886.jpg" alt="Reminiscences of a Stock Operator" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/reminiscences-of-a-stock-operator.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780471770886.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Reminiscences of a Stock Operator</div>
                     <div class="tile-author">Edwin Lefèvre</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/rfid-design-fundamentals-and-applications.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9781420091250.jpg" alt="RFID Design Fundamentals and Applications" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/rfid-design-fundamentals-and-applications.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9781420091250.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">RFID Design Fundamentals and Applications</div>
                     <div class="tile-author">Albert Lozano-Nieto</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/sapiens-a-brief-history-of-humankind.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780062316097.jpg" alt="Sapiens: A Brief History of Humankind" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/sapiens-a-brief-history-of-humankind.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780062316097.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Sapiens: A Brief History of Humankind</div>
                     <div class="tile-author">Yuval Noah Harari</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/signals-and-linear-systems.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/signals_and_systems.jpg" alt="Signals and Linear Systems" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/signals-and-linear-systems.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/signals_and_systems.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Signals and Linear Systems</div>
                     <div class="tile-author">Alan V. Oppenheim &amp; Alan S. Willsky</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/structures-or-why-things-dont-fall-down.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780140136289.jpg" alt="Structures, or Why Things Don't Fall Down" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/structures-or-why-things-dont-fall-down.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780140136289.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Structures, or Why Things Don't Fall Down</div>
                     <div class="tile-author">J.E. Gordon</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/sun-and-steel.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/sun_and_steel.jpg" alt="Sun and Steel" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/sun-and-steel.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/sun_and_steel.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Sun and Steel</div>
                     <div class="tile-author">Yukio Mishima</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-alchemist.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780062315007.jpg" alt="The Alchemist" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-alchemist.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780062315007.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Alchemist</div>
                     <div class="tile-author">Paulo Coelho</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-art-of-war.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780140455526.jpg" alt="The Art of War" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-art-of-war.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780140455526.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Art of War</div>
                     <div class="tile-author">Sun Tzu</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-black-swan.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780812973815.jpg" alt="The Black Swan" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-black-swan.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780812973815.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Black Swan</div>
                     <div class="tile-author">Nassim Nicholas Taleb</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-coddling-of-the-american-mind.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780735224919.jpg" alt="The Coddling of the American Mind" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-coddling-of-the-american-mind.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780735224919.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Coddling of the American Mind</div>
                     <div class="tile-author">Greg Lukianoff &amp; Jonathan Haidt</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-man-who-solved-the-markets.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780735217980.jpg" alt="The Man Who Solved the Markets" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-man-who-solved-the-markets.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780735217980.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Man Who Solved the Markets</div>
                     <div class="tile-author">Gregory Zuckerman</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-molecule-of-more.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9781948836586.jpg" alt="The Molecule of More" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-molecule-of-more.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9781948836586.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Molecule of More</div>
                     <div class="tile-author">Daniel Z. Lieberman &amp; Michael E. Long</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-only-crypto-story-youll-ever-need.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/the-only-crypto-story-youll-ever-need.jpg" alt="The Only Crypto Story You'll Ever Need" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-only-crypto-story-youll-ever-need.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/the-only-crypto-story-youll-ever-need.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Only Crypto Story You'll Ever Need</div>
                     <div class="tile-author">Matt Levine</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-prize-the-epic-quest-for-oil-money-power.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/The_Prize_-_The_Epic_Quest_for_Oil,_Money,_and_Power.jpg" alt="The Prize: The Epic Quest for Oil, Money &amp; Power" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-prize-the-epic-quest-for-oil-money-power.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/The_Prize_-_The_Epic_Quest_for_Oil,_Money,_and_Power.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Prize: The Epic Quest for Oil, Money &amp; Power</div>
                     <div class="tile-author">Daniel Yergin</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-shipping-man.html" data-section="finance" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780983716303.jpg" alt="The Shipping Man" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-shipping-man.html" data-section="finance" data-status="read" data-category="Finance">
+                <div class="tile-cover"><img src="book_covers_additional/9780983716303.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Shipping Man</div>
                     <div class="tile-author">Matthew McCleery</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/the-stranger.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780679720201.jpg" alt="The Stranger" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/the-stranger.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9780679720201.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">The Stranger</div>
                     <div class="tile-author">Albert Camus</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/thomas-calculus.html" data-section="engineering" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9780201441413.jpg" alt="Thomas' Calculus" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/thomas-calculus.html" data-section="engineering" data-status="read" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780201441413.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Thomas' Calculus</div>
                     <div class="tile-author">George B. Thomas, Ross L. Finney, Maurice D. Weir &amp; Frank R. Giordano</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/watchmen-the-deluxe-edition.html" data-section="philosophy" data-status="read">
-                <div class="tile-cover"><img src="book_covers_additional/9781401238964.jpg" alt="Watchmen: The Deluxe Edition" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/watchmen-the-deluxe-edition.html" data-section="philosophy" data-status="read" data-category="Greater Awareness &amp; Philosophy">
+                <div class="tile-cover"><img src="book_covers_additional/9781401238964.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Watchmen: The Deluxe Edition</div>
                     <div class="tile-author">Alan Moore &amp; Dave Gibbons</div>
                     <span class="book-status status-read">Read</span>
                 </div>
             </a>
-            <a class="book-tile" href="books/wireless-connectivity-an-intuitive-and-fundamental-guide.html" data-section="engineering" data-status="reading">
-                <div class="tile-cover"><img src="book_covers_additional/9780470683996.jpg" alt="Wireless Connectivity: An Intuitive and Fundamental Guide" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+            <a class="book-tile" href="books/wireless-connectivity-an-intuitive-and-fundamental-guide.html" data-section="engineering" data-status="reading" data-category="Engineering &amp; Mathematics">
+                <div class="tile-cover"><img src="book_covers_additional/9780470683996.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="tile-meta">
                     <div class="tile-title">Wireless Connectivity: An Intuitive and Fundamental Guide</div>
                     <div class="tile-author">Petar Popovski</div>
@@ -453,6 +456,7 @@
         </div>
         <div id="lib-empty" class="lib-empty-state" hidden>
             No volumes found &mdash; try a different search or section.
+            <button type="button" id="lib-reset" class="lib-reset-btn">Show every volume</button>
         </div>
     </main>
 
@@ -462,8 +466,9 @@
     </footer>
 
     <script src="nav.js"></script>
+    <script src="dateline.js"></script>
     <script src="library-filter.js"></script>
     <script src="html2canvas.min.js"></script>
-    <script src="page-transition.js?v=13"></script>
+    <script src="page-transition.js?v=14"></script>
 </body>
 </html>

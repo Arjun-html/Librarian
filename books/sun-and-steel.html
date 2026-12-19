@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=17">
+    <link rel="stylesheet" href="../styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="../index.html">Front Page</a>
                 <a href="../library.html">Library</a>
@@ -35,7 +36,7 @@
     </section>
 
     <!-- Book entry -->
-    <main class="book-page">
+    <main class="book-page" id="main" tabindex="-1">
         <a class="back-to-library" href="../library.html">&larr; Back to Library</a>
         <article class="book-detail">
             <div class="detail-labels">
@@ -45,12 +46,13 @@
             <h1 class="detail-title">Sun and Steel</h1>
             <div class="detail-author">By Yukio Mishima</div>
             <div class="detail-body">
-                <div class="detail-cover"><img src="../book_covers_additional/sun_and_steel.jpg" alt="Sun and Steel" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
+                <div class="detail-cover"><img src="../book_covers_additional/sun_and_steel.jpg" alt="Cover of Sun and Steel" onerror="this.parentElement.classList.add('no-image'); this.style.display='none';"><div class="no-image" style="display:none;">No cover available</div></div>
                 <div class="detail-notes">
                     <span class="detail-notes-label">My Notes</span>
                     <div class="detail-notes-text"><p>Very invigorating book, but almost made me laugh at times with how contrived Mishima makes his own self out to be</p></div>
                 </div>
             </div>
+            <nav class="prev-next" aria-label="More books"><a class="pn-prev" href="structures-or-why-things-dont-fall-down.html"><span class="pn-label">&larr; Previous book</span><span class="pn-title">Structures, or Why Things Don't Fall Down</span></a><a class="pn-next" href="the-alchemist.html"><span class="pn-label">Next book &rarr;</span><span class="pn-title">The Alchemist</span></a></nav>
         </article>
     </main>
 
@@ -60,7 +62,8 @@
     </footer>
 
     <script src="../nav.js"></script>
+    <script src="../dateline.js"></script>
     <script src="../html2canvas.min.js"></script>
-    <script src="../page-transition.js?v=13"></script>
+    <script src="../page-transition.js?v=14"></script>
 </body>
 </html>

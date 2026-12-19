@@ -9,14 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Libre+Bodoni:ital,wght@0,500;1,500&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
             <div class="logo">Arjun's Dispatch</div>
-            <button class="nav-hamburger" aria-label="Open navigation">&#9776;</button>
+            <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
             <div class="nav-links">
                 <a href="index.html">Front Page</a>
                 <a href="library.html">Library</a>
@@ -32,7 +33,7 @@
         <div class="masthead">
             <div class="masthead-vol">
                 <span>Vol. I &nbsp;&middot;&nbsp; The Complete Shelf</span>
-                <span>%%MASTHEAD_DATE%%</span>
+                <span class="js-dateline">%%MASTHEAD_DATE%%</span>
             </div>
             <div class="masthead-name">The Arjun Dispatch</div>
             <div class="masthead-strapline">The Library &mdash; Every Volume Read and Under Review</div>
@@ -42,12 +43,13 @@
     </section>
 
     <!-- Library grid -->
-    <main class="library-page">
+    <main class="library-page" id="main" tabindex="-1">
         <!-- Search + filter bar -->
         <div class="lib-filter-bar">
+            <label class="lib-search-label" for="lib-search">Search the shelf</label>
             <input type="search" id="lib-search" class="lib-search-input"
-                   placeholder="Search by title or author&#8230;"
-                   autocomplete="off" spellcheck="false" aria-label="Search books">
+                   placeholder="Title, author or subject&#8230;"
+                   autocomplete="off" spellcheck="false" aria-describedby="lib-count">
             <div class="lib-filter-tabs" role="group" aria-label="Filter by section">
                 <button class="lib-filter-btn active" data-filter="all">All</button>
                 <button class="lib-filter-btn" data-filter="software">Software</button>
@@ -57,11 +59,13 @@
                 <button class="lib-filter-btn" data-filter="reading">Reading</button>
             </div>
         </div>
+        <p id="lib-count" class="lib-count" aria-live="polite"></p>
         <div id="library-grid" class="book-tiles-grid">
 %%BOOK_TILES%%
         </div>
         <div id="lib-empty" class="lib-empty-state" hidden>
             No volumes found &mdash; try a different search or section.
+            <button type="button" id="lib-reset" class="lib-reset-btn">Show every volume</button>
         </div>
     </main>
 
@@ -71,8 +75,9 @@
     </footer>
 
     <script src="nav.js"></script>
+    <script src="dateline.js"></script>
     <script src="library-filter.js"></script>
     <script src="html2canvas.min.js"></script>
-    <script src="page-transition.js?v=13"></script>
+    <script src="page-transition.js?v=14"></script>
 </body>
 </html>

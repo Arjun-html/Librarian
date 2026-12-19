@@ -188,7 +188,7 @@ def _tile_cover(book):
         return '<div class="tile-cover no-image"><span>No cover available</span></div>'
     return (
         f'<div class="tile-cover">'
-        f'<img src="{src}" alt="{e(book["title"])}" '
+        f'<img src="{src}" alt="" loading="lazy" '
         f'onerror="this.parentElement.classList.add(\'no-image\'); this.style.display=\'none\';">'
         f'<div class="no-image" style="display:none;">No cover available</div>'
         f'</div>'
@@ -201,7 +201,7 @@ def render_book_tile(book, slug):
     status_class = STATUS_CLASS[book['status']]
     cover = _tile_cover(book)
     return (
-        f'            <a class="book-tile" href="books/{slug}.html" data-section="{book["section"]}" data-status="{book["status"]}">\n'
+        f'            <a class="book-tile" href="books/{slug}.html" data-section="{book["section"]}" data-status="{book["status"]}" data-category="{e(SECTION_NAMES[book["section"]])}">\n'
         f'                {cover}\n'
         f'                <div class="tile-meta">\n'
         f'                    <div class="tile-title">{e(book["title"])}</div>\n'
@@ -222,28 +222,78 @@ def _detail_cover(book):
         return '<div class="detail-cover no-image"><span>No cover available</span></div>'
     return (
         f'<div class="detail-cover">'
-        f'<img src="{src}" alt="{e(book["title"])}" '
+        f'<img src="{src}" alt="Cover of {e(book["title"])}" '
         f'onerror="this.parentElement.classList.add(\'no-image\'); this.style.display=\'none\';">'
         f'<div class="no-image" style="display:none;">No cover available</div>'
         f'</div>'
     )
 
 
-def _notes_to_html(text):
+_WIKILINK = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]')
+
+
+def _wikilinks_to_md(text, link_dir=None):
+    """Turn Obsidian [[Target]] / [[Target|Label]] links into Markdown.
+
+    If `link_dir` is given and a page named slugify(Target).html exists there,
+    the link points at it; otherwise only the label text is kept, so raw
+    [[...]] never reaches a page.
+    """
+    def sub(m):
+        target = m.group(1).strip()
+        label = (m.group(2) or target).strip()
+        if link_dir is not None:
+            slug = slugify(target)
+            if slug and (Path(link_dir) / f'{slug}.html').exists():
+                return f'[{label}]({slug}.html)'
+        return label
+    return _WIKILINK.sub(sub, text)
+
+
+def _inline_md(text):
+    """Escape a one-line field and render *em* / _em_ / **strong** as HTML.
+    For short fields (artwork names, artists, captions) that are not run
+    through full Markdown."""
+    s = e(text)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
+    s = re.sub(r'(?<![\w])_(?!\s)(.+?)(?<!\s)_(?![\w])', r'<em>\1</em>', s)
+    return s
+
+
+def _plain(text):
+    """Strip Markdown emphasis and wikilink brackets for attribute text (alt=)."""
+    s = _wikilinks_to_md(str(text))
+    s = re.sub(r'[*_]{1,2}(.+?)[*_]{1,2}', r'\1', s)
+    return s
+
+
+def _notes_to_html(text, link_dir=None):
     """Render my_notes (Markdown) to HTML for a per-book page.
 
     Uses the `markdown` package with the `extra` extension when available;
     otherwise falls back to splitting on blank lines and wrapping each chunk
     in an (HTML-escaped) <p> tag.
     """
-    text = text.strip()
+    text = _wikilinks_to_md(text.strip(), link_dir)
     if _markdown is not None:
         return _markdown.markdown(text, extensions=['extra'])
     chunks = re.split(r'\n\s*\n', text)
     return '\n'.join(f'<p>{e(chunk.strip())}</p>' for chunk in chunks if chunk.strip())
 
 
-def render_book_page(book, slug):
+def _prev_next(prev, nxt, kind):
+    """A small 'previous / next' strip. prev/nxt are (href, title) or None."""
+    if not prev and not nxt:
+        return ''
+    left = (f'<a class="pn-prev" href="{prev[0]}"><span class="pn-label">&larr; Previous {kind}</span>'
+            f'<span class="pn-title">{e(prev[1])}</span></a>') if prev else '<span></span>'
+    right = (f'<a class="pn-next" href="{nxt[0]}"><span class="pn-label">Next {kind} &rarr;</span>'
+             f'<span class="pn-title">{e(nxt[1])}</span></a>') if nxt else '<span></span>'
+    return f'\n            <nav class="prev-next" aria-label="More {kind}s">{left}{right}</nav>'
+
+
+def render_book_page(book, slug, prev=None, nxt=None):
     """Emit the <article> body for books/<slug>.html (filled into %%BOOK_CONTENT%%).
 
     Shows cover + title + author + section/status + full my_notes. No ai_notes.
@@ -274,7 +324,7 @@ def render_book_page(book, slug):
         f'            <div class="detail-body">\n'
         f'                {cover}\n'
         f'                {notes_html}\n'
-        f'            </div>\n'
+        f'            </div>{_prev_next(prev, nxt, "book")}\n'
         f'        </article>'
     )
 
@@ -375,7 +425,7 @@ def render_essay_tile(essay):
     )
 
 
-def render_essay_page(essay):
+def render_essay_page(essay, prev=None, nxt=None):
     """Emit the <article class="essay-detail"> body for an individual essay page."""
     deck = f'\n            <p class="essay-detail-deck">{e(essay["deck"])}</p>' if essay['deck'] else ''
     return (
@@ -387,7 +437,7 @@ def render_essay_page(essay):
         f'            <h1 class="essay-detail-title">{e(essay["title"])}</h1>{deck}\n'
         f'            <div class="essay-detail-body">\n'
         f'                {essay["body_html"]}\n'
-        f'            </div>\n'
+        f'            </div>{_prev_next(prev, nxt, "essay")}\n'
         f'        </article>'
     )
 
@@ -603,6 +653,55 @@ def render_hero(conn):
         '        </div><!-- /newspaper-content -->\n'
     )
 
+def render_elsewhere(essays, visits, marginalia_count):
+    """'Elsewhere in this issue': a strip on the front page pointing at the
+    newest essays, the gallery visits and Marginalia, so the front page is not
+    only books. essays: list of dicts (title, slug, date_display, category_name);
+    visits: list of (title, date_display, slug); marginalia_count: int."""
+    def li(href, kicker, title, meta):
+        return (f'                <li><a href="{href}"><span class="elsewhere-kicker">{e(kicker)}</span>'
+                f'<span class="elsewhere-title">{e(title)}</span>'
+                f'<span class="elsewhere-meta">{e(meta)}</span></a></li>')
+    items = [li(f'essays/{es["slug"]}.html', f'Essay · {es["category_name"]}', es['title'], es['date_display'])
+             for es in essays[:3]]
+    items += [li(f'galleries/{slug}.html', 'In the Galleries', title, date_display)
+              for title, date_display, slug in visits[:2]]
+    if marginalia_count:
+        items.append(li('marginalia/index.html', 'Marginalia', 'Notes from the margins',
+                        f'{marginalia_count} entr{"ies" if marginalia_count != 1 else "y"}'))
+    if not items:
+        return ''
+    return (
+        '    <section class="elsewhere" aria-labelledby="elsewhere-head">\n'
+        '        <div class="elsewhere-inner">\n'
+        '            <h2 class="elsewhere-head" id="elsewhere-head">Elsewhere in this Issue</h2>\n'
+        '            <ul class="elsewhere-list">\n' + '\n'.join(items) + '\n'
+        '            </ul>\n'
+        '        </div>\n'
+        '    </section>'
+    )
+
+
+def _elsewhere_from_sources(conn):
+    essays = []
+    for path in ESSAYS_SRC.glob('*.md'):
+        try:
+            essays.append(parse_essay(path))
+        except Exception:
+            pass
+    essays.sort(key=lambda es: es['date'], reverse=True)
+    seen = {}
+    for es in essays:
+        base = slugify(es['title']) or 'essay'
+        n = seen.get(base, 0) + 1
+        seen[base] = n
+        es['slug'] = base if n == 1 else f'{base}--{n}'
+    rows = conn.execute('SELECT * FROM gallery_visits ORDER BY visit_date DESC, sort_order, id').fetchall()
+    slugs = _visit_slugs(rows)
+    visits = [(_visit_title(v), _format_visit_date(v['visit_date']), slugs[v['id']]) for v in rows]
+    marg = len(list(MARGINALIA_SRC.glob('*.md'))) if MARGINALIA_SRC.exists() else 0
+    return render_elsewhere(essays, visits, marg)
+
 # ── Commands ──────────────────────────────────────────────────────────────────
 
 def cmd_generate(args=None):
@@ -629,6 +728,7 @@ def cmd_generate(args=None):
 
     template = template.replace('%%NEWSPAPER_DYNAMIC%%', render_hero(conn))
     template = template.replace('%%SHELF_EXHIBIT%%', render_shelf_exhibit(conn))
+    template = template.replace('%%ELSEWHERE%%', _elsewhere_from_sources(conn))
 
     # Masthead date: current date in Hong Kong (UTC+8), e.g. "Sunday, 26 June 2026, <i>Hong Kong</i>"
     hk_now = datetime.now(timezone(timedelta(hours=8)))
@@ -695,12 +795,14 @@ def _generate_books(conn):
     template = BOOK_TEMPLATE.read_text(encoding='utf-8')
 
     wanted = set()
-    for b in books:
+    for i, b in enumerate(books):
         slug = slugs[b['id']]
         filename = f'{slug}.html'
         wanted.add(filename)
+        prev = (f"{slugs[books[i-1]['id']]}.html", books[i-1]['title']) if i > 0 else None
+        nxt = (f"{slugs[books[i+1]['id']]}.html", books[i+1]['title']) if i + 1 < len(books) else None
         page = template.replace('%%BOOK_TITLE%%', e(b['title']))
-        page = page.replace('%%BOOK_CONTENT%%', render_book_page(b, slug))
+        page = page.replace('%%BOOK_CONTENT%%', render_book_page(b, slug, prev, nxt))
         (BOOKS_DIR / filename).write_text(page, encoding='utf-8')
 
     # Prune pages for books that were removed/renamed since the last build.
@@ -746,11 +848,14 @@ def _generate_essays(conn=None):
     # Individual essay pages.
     page_tpl = ESSAY_TEMPLATE.read_text(encoding='utf-8')
     wanted = set()
-    for es in essays:
+    for i, es in enumerate(essays):
         filename = f'{es["slug"]}.html'
         wanted.add(filename)
+        # Newest first: "previous" is the newer essay, "next" the older one.
+        prev = (f"{essays[i-1]['slug']}.html", essays[i-1]['title']) if i > 0 else None
+        nxt = (f"{essays[i+1]['slug']}.html", essays[i+1]['title']) if i + 1 < len(essays) else None
         page = page_tpl.replace('%%ESSAY_TITLE%%', e(es['title']))
-        page = page.replace('%%ESSAY_CONTENT%%', render_essay_page(es))
+        page = page.replace('%%ESSAY_CONTENT%%', render_essay_page(es, prev, nxt))
         (ESSAYS_DIR / filename).write_text(page, encoding='utf-8')
 
     # Listing page.
@@ -861,17 +966,36 @@ def _visit_slugs(visits):
     return slugs
 
 
+def _visit_title(visit):
+    """Visit title without a trailing ' — <date>' that would repeat the dateline."""
+    title = str(visit['title'])
+    date_display = _format_visit_date(visit['visit_date'])
+    for sep in (' — ', ' - ', ' – '):
+        if title.endswith(sep + date_display):
+            return title[: -len(sep + date_display)]
+    return title
+
+
 def render_gallery_visit_tile(visit, artwork_count, slug):
     date_display = _format_visit_date(visit['visit_date'])
     venue = f'<div class="visit-venue">{e(visit["venue"])}</div>' if visit['venue'] else ''
     return (
         f'            <a class="visit-tile" href="{slug}.html">\n'
         f'                <div class="visit-date">{e(date_display)}</div>\n'
-        f'                <h3 class="visit-title">{e(visit["title"])}</h3>\n'
+        f'                <h3 class="visit-title">{e(_visit_title(visit))}</h3>\n'
         f'                {venue}\n'
         f'                <div class="visit-count">{artwork_count} work{"s" if artwork_count != 1 else ""}</div>\n'
         f'            </a>'
     )
+
+
+def _art_name(art):
+    """Artwork name without a leading 'Unidentified — ' placeholder."""
+    name = str(art['name']).strip()
+    for pre in ('Unidentified — ', 'Unidentified - ', 'Unidentified – '):
+        if name.startswith(pre):
+            return name[len(pre):]
+    return name
 
 
 def render_gallery_artwork(art):
@@ -880,37 +1004,42 @@ def render_gallery_artwork(art):
     if art['reference_img']:
         imgs.append(
             f'<figure class="artwork-fig artwork-ref">'
-            f'<img src="../{e(art["reference_img"])}" alt="Reference reproduction of {e(art["name"])}">'
+            f'<img src="../{e(art["reference_img"])}" alt="Reference reproduction of {e(_plain(_art_name(art)))}" loading="lazy">'
             f'<figcaption>Reference plate</figcaption></figure>'
         )
     if art['own_photo_img']:
         imgs.append(
             f'<figure class="artwork-fig artwork-mine">'
-            f'<img src="../{e(art["own_photo_img"])}" alt="{e(art["name"])}, as seen">'
+            f'<img src="../{e(art["own_photo_img"])}" alt="{e(_plain(_art_name(art)))}, as seen" loading="lazy">'
             f'<figcaption>As I saw it</figcaption></figure>'
         )
     if not imgs:
         imgs.append('<div class="artwork-noimg">No image available</div>')
 
-    name = e(art['name'])
+    name = _inline_md(_art_name(art))
     meta_parts = []
-    if art['artist']:
-        meta_parts.append(e(art['artist']))
+    if art['artist'] and str(art['artist']).strip().lower() not in ('unidentified', 'unknown'):
+        meta_parts.append(_inline_md(art['artist']))
     else:
-        meta_parts.append('<em>Unidentified</em>')
+        meta_parts.append('Artist unknown')
     if art['period']:
-        meta_parts.append(e(art['period']))
+        meta_parts.append(_inline_md(art['period']))
     meta = ' &middot; '.join(meta_parts)
 
     notes = ''
-    if art['my_notes'] and art['my_notes'].strip():
-        notes = f'<div class="artwork-notes">{_notes_to_html(art["my_notes"])}</div>'
+    # Obsidian back-links ("Visit: [[Some visit]]") only point at the page the
+    # artwork is already on, so they are dropped rather than rendered.
+    art_notes = re.sub(r'(?m)^\s*Visit:\s*\[\[[^\]]*\]\]\s*$', '', art['my_notes'] or '').strip()
+    if art_notes:
+        notes = f'<div class="artwork-notes">{_notes_to_html(art_notes, GALLERIES_DIR)}</div>'
 
+    # Title + label come before the images so the context precedes the plates
+    # (on mobile the two images stack and the title used to land far below).
     return (
         '            <article class="artwork">\n'
-        f'                <div class="artwork-imgs">{"".join(imgs)}</div>\n'
         f'                <h3 class="artwork-name">{name}</h3>\n'
         f'                <div class="artwork-meta">{meta}</div>\n'
+        f'                <div class="artwork-imgs">{"".join(imgs)}</div>\n'
         f'                {notes}\n'
         '            </article>'
     )
@@ -921,13 +1050,13 @@ def render_gallery_visit_page(visit, artworks):
     venue = f'<div class="visit-detail-venue">{e(visit["venue"])}</div>' if visit['venue'] else ''
     intro = ''
     if visit['notes'] and visit['notes'].strip():
-        intro = f'\n            <div class="visit-detail-intro">{_notes_to_html(visit["notes"])}</div>'
+        intro = f'\n            <div class="visit-detail-intro">{_notes_to_html(visit["notes"], GALLERIES_DIR)}</div>'
     body = '\n'.join(render_gallery_artwork(a) for a in artworks) or \
            '            <p class="visit-empty">No artworks recorded for this visit.</p>'
     return (
         '        <article class="visit-detail">\n'
         f'            <div class="visit-detail-date">{e(date_display)}</div>\n'
-        f'            <h1 class="visit-detail-title">{e(visit["title"])}</h1>\n'
+        f'            <h1 class="visit-detail-title">{e(_visit_title(visit))}</h1>\n'
         f'            {venue}{intro}\n'
         '            <div class="artwork-list">\n'
         f'{body}\n'
@@ -959,7 +1088,7 @@ def _generate_galleries(conn):
         slug = slugs[v['id']]
         filename = f'{slug}.html'
         wanted.add(filename)
-        page = page_tpl.replace('%%VISIT_TITLE%%', e(v['title']))
+        page = page_tpl.replace('%%VISIT_TITLE%%', e(_visit_title(v)))
         page = page.replace('%%VISIT_CONTENT%%', render_gallery_visit_page(v, artworks))
         (GALLERIES_DIR / filename).write_text(page, encoding='utf-8')
         tile_parts.append(render_gallery_visit_tile(v, len(artworks), slug))
