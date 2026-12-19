@@ -31,6 +31,7 @@ Do **not** assume roadmap items exist; verify in the code before referencing the
 - **Accessibility:** skip link (`#main` / `#currently-reading`), one `:focus-visible` ring, `scroll-padding-top`, darker `--warm-gray`, covers `object-fit: contain`, custom `404.html` (absolute `/Librarian/` paths).
 - **CSS:** all audit fixes are the last block of `styles.css` ("AUDIT FIXES — December 2026").
 - `scripts/apply_audit_fixes_2026_12.py` holds the one-off DB fixes (Wong Tai Sin title, Art Basel date).
+- **Book notes from files:** `notes/<book-slug>.md` (slug = the book page's filename) overrides that book's `my_notes` from the DB everywhere notes appear: book page, front-page lead blurb, `library.md` (`_apply_note_files`). Write-ups now arrive this way, often from cloud sessions without the DB; `python scripts/publish_note.py <slug>` puts one live without `library.db`, producing exactly what `generate` would. Don't copy a note file's text into the DB, and don't edit a book's notes in the GUI while a file exists for it (the file wins).
 
 ## Architecture: content vs. presentation (read this first)
 
@@ -45,7 +46,8 @@ Generated output (`index.html`, `library.md`, and — once built — `library.ht
 
 | To change… | Edit… | Then… |
 |---|---|---|
-| A book's title/author/status/notes/ISBN | `library.db` (via `librarian.py` or the GUI) | `python librarian.py generate` |
+| A book's title/author/status/ISBN | `library.db` (via `librarian.py` or the GUI) | `python librarian.py generate` |
+| A book's write-up / notes | `notes/<slug>.md` (or the DB if no file exists) | `python librarian.py generate` (or `scripts/publish_note.py <slug>` without the DB) |
 | The newspaper hero stories/headlines | `library.db` hero fields (GUI hero form) | `python librarian.py generate` |
 | Colours, layout, fonts, textures | `styles.css` | bump its `?v=N` in every template (see below), nothing else |
 | Page-flip animation / behaviour | `page-transition.js`, `app.js`, `flip-init.js` | bump `page-transition.js`'s `?v=N` in every template (see below), nothing else |

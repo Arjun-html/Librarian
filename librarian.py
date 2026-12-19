@@ -40,6 +40,7 @@ INDEX         = ROOT / 'index.html'
 LIBRARY       = ROOT / 'library.html'
 BOOKS_DIR     = ROOT / 'books'
 MD_FILE       = ROOT / 'library.md'
+NOTES_DIR     = ROOT / 'notes'   # notes/<book-slug>.md overrides the DB's my_notes
 
 COVERS_DIR            = ROOT / 'book_covers_additional'
 ESSAYS_DIR            = ROOT / 'essays'
@@ -130,6 +131,32 @@ def ensure_schema():
     )''')
     conn.commit()
     conn.close()
+
+# ── Book notes from files ─────────────────────────────────────────────────────
+
+def _note_file_text(slug):
+    """Text of notes/<slug>.md (frontmatter stripped), or None if absent/empty."""
+    path = NOTES_DIR / f'{slug}.md'
+    if not path.exists():
+        return None
+    meta, body = _split_frontmatter(path.read_text(encoding='utf-8'))
+    return body.strip() or None
+
+
+def _apply_note_files(books, slugs):
+    """Return the books as dicts, with my_notes replaced by notes/<slug>.md
+    wherever that file exists. Write-ups arrive as files (they can be added
+    from anywhere through git); the DB stays the source for everything else."""
+    out = []
+    for b in books:
+        d = dict(b)
+        slug = slugs.get(d['id'])
+        if slug:
+            text = _note_file_text(slug)
+            if text:
+                d['my_notes'] = text
+        out.append(d)
+    return out
 
 # ── HTML rendering ────────────────────────────────────────────────────────────
 
@@ -559,6 +586,7 @@ def render_hero(conn):
         "SELECT * FROM books WHERE status IN ('read','reading') ORDER BY title COLLATE NOCASE"
     ).fetchall()
     slugs = assign_slugs(pageable)
+    books = _apply_note_files(books, slugs)
 
     def _link(book, inner):
         return f'<a href="books/{slugs[book["id"]]}.html">{inner}</a>'
@@ -790,6 +818,7 @@ def _generate_books(conn):
         "ORDER BY title COLLATE NOCASE"
     ).fetchall()
     slugs = assign_slugs(books)
+    books = _apply_note_files(books, slugs)
 
     BOOKS_DIR.mkdir(exist_ok=True)
     template = BOOK_TEMPLATE.read_text(encoding='utf-8')
@@ -1122,6 +1151,10 @@ def _generate_md(conn):
         '',
     ]
     all_books = conn.execute('SELECT * FROM books ORDER BY sort_order, id').fetchall()
+    _pageable = conn.execute(
+        "SELECT * FROM books WHERE status IN ('read','reading') ORDER BY title COLLATE NOCASE"
+    ).fetchall()
+    all_books = _apply_note_files(all_books, assign_slugs(_pageable))
     by_section = {s: [b for b in all_books if b['section'] == s] for s in SECTIONS}
 
     for sec in SECTIONS:
